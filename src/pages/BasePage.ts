@@ -1,6 +1,6 @@
 import { Page } from "@playwright/test";
 import { MenuComponent } from "../components/MenuComponent";
-import { HeaderComponent } from "../components/headerComponent";
+import { HeaderComponent } from "../components/HeaderComponent";
 
 export abstract class BasePage {
     readonly page: Page;
