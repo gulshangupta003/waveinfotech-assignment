@@ -1,11 +1,10 @@
 import { expect, test } from "../src/fixtures/pages.fixtures";
-import * as testdata from "./../test-data/testdata.json";
 
-test("Verify Software Engineer option is present in the performance page dropdown", async ({ page, loginPage, performancePage }) => {
-  const username: string = testdata.user.username;
-  const password: string = testdata.user.password;
-
+test("Verify Software Engineer option is present in the performance page dropdown", async ({ page, loginPage, performancePage, request }) => {
   await loginPage.goto();
+  const username: string = await loginPage.getUsername();
+  const password: string = await loginPage.getPassword();
+
   await loginPage.login(username, password);
   await expect(page).toHaveURL(/dashboard/);
 
@@ -16,8 +15,9 @@ test("Verify Software Engineer option is present in the performance page dropdow
   const options = await performancePage.getDropdownOptions();
 
   const jobTitle = "Software Engineer";
-  const index = options.indexOf(jobTitle);
-  expect(index).toBeGreaterThan(-1);
+  const index: number = options.indexOf(jobTitle);
+
+  expect(index, `${jobTitle} is not avaialble in the job dropdown`).toBeGreaterThan(-1);
 
   await performancePage.header.logout();
   await expect(page).toHaveURL(/login/);
