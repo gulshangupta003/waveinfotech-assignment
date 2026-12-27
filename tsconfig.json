@@ -1,0 +1,10 @@
+{
+    "compilerOptions": {
+        "types": [
+            "node"
+        ],
+        "noUnusedLocals": false,
+        "noUnusedParameters": false,
+        "resolveJsonModule": true
+    }
+}

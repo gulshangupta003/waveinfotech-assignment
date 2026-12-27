@@ -1,4 +1,4 @@
-import { expect, test } from "../src/fixtures/pages.fixtures";
+import { expect, test } from "../src/fixtures/page.fixtures";
 
 test("Verify Software Engineer option is present in the performance page dropdown", async ({ page, loginPage, performancePage, request }) => {
   await loginPage.goto();
