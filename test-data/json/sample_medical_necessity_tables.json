@@ -1,0 +1,95 @@
+{
+    "totalPages": 1,
+    "tables": [
+        {
+            "id": "cpt-codes",
+            "page": 1,
+            "headers": [
+                "CPT®* Codes",
+                "Description"
+            ],
+            "rows": [
+                {
+                    "CPT®* Codes": "93000",
+                    "Description": "Electrocardiogram, routine ECG with at least 12 leads; with interpretation and report"
+                },
+                {
+                    "CPT®* Codes": "93005",
+                    "Description": "Electrocardiogram, routine ECG with at least 12 leads; tracing only, without interpretation and report"
+                },
+                {
+                    "CPT®* Codes": "93010",
+                    "Description": "Electrocardiogram, routine ECG with at least 12 leads; interpretation and report only"
+                },
+                {
+                    "CPT®* Codes": "93306",
+                    "Description": "Echocardiography, transthoracic, real-time with image documentation (2D), complete, with spectral and color flow Doppler"
+                }
+            ]
+        },
+        {
+            "id": "medically-necessary",
+            "page": 1,
+            "headers": [
+                "ICD-10 Codes",
+                "Description"
+            ],
+            "rows": [
+                {
+                    "ICD-10 Codes": "I20.9",
+                    "Description": "Angina pectoris, unspecified"
+                },
+                {
+                    "ICD-10 Codes": "I25.10",
+                    "Description": "Atherosclerotic heart disease of native coronary artery without angina pectoris"
+                },
+                {
+                    "ICD-10 Codes": "I48.91",
+                    "Description": "Unspecified atrial fibrillation"
+                },
+                {
+                    "ICD-10 Codes": "R00.2",
+                    "Description": "Palpitations"
+                },
+                {
+                    "ICD-10 Codes": "R07.9",
+                    "Description": "Chest pain, unspecified"
+                },
+                {
+                    "ICD-10 Codes": "R55",
+                    "Description": "Syncope and collapse"
+                }
+            ]
+        },
+        {
+            "id": "not-medically-necessary",
+            "page": 1,
+            "headers": [
+                "ICD-10 Codes",
+                "Description"
+            ],
+            "rows": [
+                {
+                    "ICD-10 Codes": "Z00.00",
+                    "Description": "Encounter for general adult medical examination without abnormal findings"
+                },
+                {
+                    "ICD-10 Codes": "Z02.1",
+                    "Description": "Encounter for pre-employment examination"
+                },
+                {
+                    "ICD-10 Codes": "Z02.4",
+                    "Description": "Encounter for examination for driving license"
+                },
+                {
+                    "ICD-10 Codes": "Z02.5",
+                    "Description": "Encounter for examination for participation in sport"
+                },
+                {
+                    "ICD-10 Codes": "Z02.89",
+                    "Description": "Encounter for other administrative examinations"
+                }
+            ]
+        }
+    ]
+}

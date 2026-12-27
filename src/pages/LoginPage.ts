@@ -1,6 +1,6 @@
 import { Locator, Page } from "@playwright/test";
 import { BasePage } from "./BasePage";
-import * as testdata from "../../test-data/testdata.json";
+import * as testdata from "../../test-data/json/testdata.json";
 
 export class LoginPage extends BasePage {
     private readonly usernameInput: Locator;

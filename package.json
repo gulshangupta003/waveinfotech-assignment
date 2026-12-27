@@ -12,6 +12,10 @@
   "type": "commonjs",
   "devDependencies": {
     "@playwright/test": "^1.66.1",
-    "@types/node": "^26.6.12"
+    "@types/node": "^26.6.12",
+    "pdf-parse": "^2.4.5"
+  },
+  "dependencies": {
+    "typescript": "^7.1.2"
   }
 }
