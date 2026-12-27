@@ -5,14 +5,26 @@ import { PDFTable } from "../src/types/pdf.types";
 import * as expectedData from "./../test-data/json/sample_medical_necessity_tables.json";
 import { validatePDFTable } from "../src/utils/pdf-validator";
 
-test("Validate pfd tables with expected JSON data", async () => {
-    const pdfPath = path.resolve(process.cwd(), "test-data/pdf/sample_medical_necessity_tables.pdf");
-    const actualTables: PDFTable[] = await extractPDFTables(pdfPath);
-    const expectedTables: PDFTable[] = expectedData.tables;
+test.describe("PDF Table Validation", () => {
+    let actualTables: PDFTable[];
 
-    expect(actualTables.length, "PDF table count mismatch").toBe(expectedTables.length);
-    
-    for (let i = 0; i < expectedTables.length; i++) {
-        validatePDFTable(actualTables[i], expectedTables[i]);
-    }
+    test.beforeAll(async () => {
+        const pdfPath = path.resolve(process.cwd(), "test-data/pdf/sample_medical_necessity_tables.pdf");
+
+        actualTables = await extractPDFTables(pdfPath);
+    });
+
+    test("Validate number of tables available in the PDF", async () => {
+        expect(actualTables.length, "PDF table count mismatch").toBe(expectedData.tables.length);
+    });
+
+    expectedData.tables.forEach((expectedTable, index) => {
+        test(`Validate ${expectedTable.id} table`, async () => {
+            const actualTable = actualTables[index];
+
+            expect(actualTable, `Table ${expectedTable.id} not found in PDF`).toBeDefined();
+
+            validatePDFTable(actualTable, expectedTable);
+        });
+    });
 });
