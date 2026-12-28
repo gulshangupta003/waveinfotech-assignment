@@ -2,7 +2,8 @@
     "totalPages": 1,
     "tables": [
         {
-            "id": "cpt-codes",
+            "id": "table-1",
+            "name": "cpt-codes",
             "page": 1,
             "headers": [
                 "CPT®* Codes",
@@ -28,7 +29,8 @@
             ]
         },
         {
-            "id": "medically-necessary",
+            "id": "table-2",
+            "name": "medically-necessary",
             "page": 1,
             "headers": [
                 "ICD-10 Codes",
@@ -62,7 +64,8 @@
             ]
         },
         {
-            "id": "not-medically-necessary",
+            "id": "table-3",
+            "name": "not-medically-necessary",
             "page": 1,
             "headers": [
                 "ICD-10 Codes",

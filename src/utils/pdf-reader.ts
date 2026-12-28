@@ -1,6 +1,6 @@
 import { PDFParse } from "pdf-parse";
 import { readFile } from "fs/promises";
-import { PDFTable } from "../types/pdf.types";
+import { ExpectedPDFData, PDFTable } from "../types/pdf.types";
 import fs from "fs";
 
 const clean = (s: string): string => s.replace(/\s+/g, " ").trim();
@@ -12,15 +12,15 @@ export async function extractPDFTables(pdfPath: string): Promise<PDFTable[]> {
     const parser = new PDFParse({ data: buffer });
     try {
         const result = await parser.getTable();
-        const tables: PDFTable[] = [];
+        const pdfTables: PDFTable[] = [];
 
         for (const page of result.pages) {
             for (const table of page.tables) {
 
                 const [headerRow, ...dataRows] = table.map((row) => row.map(clean));
 
-                tables.push({
-                    id: `table${tables.length + 1}`,
+                pdfTables.push({
+                    id: `table-${pdfTables.length + 1}`,
                     page: page.num,
                     headers: headerRow,
                     rows: dataRows.map((cells) =>
@@ -30,7 +30,22 @@ export async function extractPDFTables(pdfPath: string): Promise<PDFTable[]> {
             }
         }
 
-        return tables;
+        return pdfTables;
+    } finally {
+        await parser.destroy();
+    }
+}
+
+export async function getPDFPageCount(pdfPath: string): Promise<number> {
+    if (!fs.existsSync(pdfPath)) throw new Error(`PDF file not found: ${pdfPath}`);
+
+    const buffer = await readFile(pdfPath);
+    const parser = new PDFParse({ data: buffer });
+
+    try {
+        const result = await parser.getInfo();
+
+        return result.total;
     } finally {
         await parser.destroy();
     }
