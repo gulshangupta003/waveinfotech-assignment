@@ -3,5 +3,6 @@
     "user": {
         "username": "Admin",
         "password": "admin123"
-    }
+    },
+    "pdfFileName": "sample_medical_necessity_tables.pdf"
 }
