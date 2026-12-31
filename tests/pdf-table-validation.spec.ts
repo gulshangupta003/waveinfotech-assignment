@@ -30,7 +30,7 @@ test.describe("PDF Table Validation", () => {
             });
 
             await allure.step(`Compare ${expectedTable.id} data with the expected data`, async () => {
-                validatePDFTable(actualTable, expectedTable);
+                await validatePDFTable(actualTable, expectedTable);
             });
         });
     });

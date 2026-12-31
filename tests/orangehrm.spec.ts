@@ -1,6 +1,9 @@
 import { expect, test } from "../src/fixtures/page.fixtures";
+import * as allure from "allure-js-commons";
 
 test("Verify Software Engineer option is present in the performance page dropdown", async ({ page, loginPage, performancePage, request }) => {
+  await allure.description("Validate user log-in and redirect to Performance to and verify 'Software Engineer' is present on job drop down");
+
   await loginPage.goto();
   const username: string = await loginPage.getUsername();
   const password: string = await loginPage.getPassword();
