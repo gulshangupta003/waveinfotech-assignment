@@ -6,7 +6,7 @@ async function globalSetup(config: FullConfig) {
     console.log("Running global setup...");
 
     const allureDir = path.resolve("allure-results");
-    if (!fs.existsSync(allureDir)) fs.mkdirSync(allureDir, { recursive: true });
+    if (!fs.existsSync(allureDir)) fs.mkdirSync(allureDir, { recursive: true });    
 }
 
 export default globalSetup;

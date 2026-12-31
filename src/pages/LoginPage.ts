@@ -1,6 +1,7 @@
 import { Locator, Page } from "@playwright/test";
 import { BasePage } from "./BasePage";
 import * as testdata from "../../test-data/json/testdata.json";
+import * as allure from "allure-js-commons";
 
 export class LoginPage extends BasePage {
     private readonly usernameInput: Locator;
@@ -30,10 +31,28 @@ export class LoginPage extends BasePage {
         return (await this.passwordText.innerText()).replace("Password : ", "");
     }
 
+    async enterUsername(username: string) {
+        await allure.step("Enetr username", async () => {
+            await this.usernameInput.fill(username);
+        });
+    }
+
+    async enterPassword(password: string) {
+        await allure.step("Enter passwork", async () => {
+            await this.passwordInput.fill(password);
+        });
+    }
+
+    async clickLoginButton() {
+        allure.step("Click on login button", async () => {
+            await this.loginButton.click();
+        });
+    }
+
     async login(username: string, password: string) {
-        await this.usernameInput.fill(username);
-        await this.passwordInput.fill(password);
-        await this.loginButton.click();
+        await this.enterUsername(username);
+        await this.enterPassword(password);
+        await this.clickLoginButton();
     }
 
 }

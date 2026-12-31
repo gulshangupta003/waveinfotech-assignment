@@ -1,5 +1,6 @@
 import { Locator, Page } from "@playwright/test";
 import { BasePage } from "./BasePage";
+import * as allure from "allure-js-commons";
 
 export class PerformancePage extends BasePage {
     private readonly jobTitleDropdown: Locator;
@@ -12,11 +13,15 @@ export class PerformancePage extends BasePage {
     }
 
     async goto() {
-        await this.menu.navigateToPerformacePage();
+        await allure.step("Navigate to Performance page", async () => {
+            await this.menu.navigateToPerformacePage();
+        });
     }
 
     async clickJobTitleDropdown() {
-        await this.jobTitleDropdown.click();
+        await allure.step("Click on job title dropdown", async () => {
+            await this.jobTitleDropdown.click();
+        });
     }
 
     async getDropdownOptions(): Promise<string[]> {
