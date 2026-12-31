@@ -13,6 +13,8 @@
   "devDependencies": {
     "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
+    "allure-commandline": "^2.46.2",
+    "allure-playwright": "^3.17.0",
     "pdf-parse": "^2.4.5"
   },
   "dependencies": {
