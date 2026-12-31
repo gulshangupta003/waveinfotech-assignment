@@ -1,6 +1,6 @@
 import { PDFParse } from "pdf-parse";
 import { readFile } from "fs/promises";
-import { ExpectedPDFData, PDFTable } from "../types/pdf.types";
+import { PDFTable } from "../types/pdf.types";
 import fs from "fs";
 
 const clean = (s: string): string => s.replace(/\s+/g, " ").trim();
